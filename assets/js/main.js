@@ -1,4 +1,4 @@
-/* Fridge Bot site behaviour: theme toggle, mobile menu, active nav link, scroll reveal,
+/* FridgeSight site behaviour: theme toggle, mobile menu, active nav link, scroll reveal,
    waitlist forms, FAQ search and the app demo. Every block checks for its own markup. */
 (function () {
   var root = document.documentElement;

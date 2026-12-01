@@ -1,8 +1,8 @@
-# Fridge Bot — Website
+# FridgeSight — Website
 
-Marketing website for **Fridge Bot**, a small camera that lives inside the fridge you already own. AI reads every shelf and your phone tells you what you have and what to eat first.
+Marketing website for **FridgeSight**, a small camera that lives inside the fridge you already own. AI reads every shelf and your phone tells you what you have and what to eat first.
 
-A static, dependency-free front end: plain HTML, CSS and a little vanilla JavaScript. Light and dark themes, responsive down to phone width, and ready for GitHub Pages.
+A static, dependency-free front end: plain HTML, CSS and a little vanilla JavaScript. Light and dark themes, responsive down to phone width, and ready for Cloudflare Pages.
 
 ## Pages
 
@@ -16,7 +16,7 @@ A static, dependency-free front end: plain HTML, CSS and a little vanilla JavaSc
 | FAQ | `faq.html` | Searchable, filterable questions by topic |
 | Waitlist | `waitlist.html` | Full sign-up form with fridge type and interests |
 | Privacy | `privacy.html` | Plain-language privacy promise |
-| 404 | `404.html` | Not-found page (GitHub Pages uses it automatically) |
+| 404 | `404.html` | Not-found page (Cloudflare Pages uses it automatically) |
 
 ## Project structure
 
@@ -29,7 +29,7 @@ assets/
 src/
   partials/        shared head, header and footer
   pages/           page bodies (edit these)
-build.mjs          assembles src/ into the root *.html files
+build.mjs          assembles src/ into the root *.html files and sitemap.xml
 serve.mjs          tiny local preview server
 ```
 
@@ -49,9 +49,17 @@ node serve.mjs
 
 Requires Node.js 18+ for the build and preview scripts only; the site itself has no dependencies.
 
-## Deploying to GitHub Pages
+## Deploying to fridgesight.com
 
-In the repository, go to **Settings → Pages**, choose **Deploy from a branch**, pick `main` and `/ (root)`, and save.
+The live site is served by **Cloudflare Pages** straight from this repository. The generated `*.html` files are committed, so Pages needs no build step.
+
+1. In the Cloudflare dashboard, go to **Workers & Pages → Create → Pages → Connect to Git** and pick this repository.
+2. Production branch: `main`. Framework preset: **None**. Build command: leave empty. Build output directory: `/`.
+3. After the first deploy, open the project's **Custom domains** tab and add `fridgesight.com`, then `www.fridgesight.com`. Because the domain's DNS is on Cloudflare, the records are created for you.
+
+Every push to `main` redeploys the site, and every pull request gets its own preview URL.
+
+`robots.txt`, `sitemap.xml` and each page's canonical URL point at `https://fridgesight.com`. The address is set once, as `SITE` in `build.mjs`.
 
 ## Before launch
 
