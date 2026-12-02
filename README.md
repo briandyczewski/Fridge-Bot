@@ -2,7 +2,7 @@
 
 Marketing website for **FridgeSight**, a small camera that lives inside the fridge you already own. AI reads every shelf and your phone tells you what you have and what to eat first.
 
-A static, dependency-free front end: plain HTML, CSS and a little vanilla JavaScript. Light and dark themes, responsive down to phone width, and ready for Cloudflare Pages.
+A static, dependency-free front end: plain HTML, CSS and a little vanilla JavaScript. Light and dark themes, responsive down to phone width, and ready for GitHub Pages.
 
 ## Pages
 
@@ -16,7 +16,7 @@ A static, dependency-free front end: plain HTML, CSS and a little vanilla JavaSc
 | FAQ | `faq.html` | Searchable, filterable questions by topic |
 | Waitlist | `waitlist.html` | Full sign-up form with fridge type and interests |
 | Privacy | `privacy.html` | Plain-language privacy promise |
-| 404 | `404.html` | Not-found page (Cloudflare Pages uses it automatically) |
+| 404 | `404.html` | Not-found page (GitHub Pages uses it automatically) |
 
 ## Project structure
 
@@ -51,13 +51,13 @@ Requires Node.js 18+ for the build and preview scripts only; the site itself has
 
 ## Deploying to fridgesight.com
 
-The live site is served by **Cloudflare Pages** straight from this repository. The generated `*.html` files are committed, so Pages needs no build step.
+The live site is served by **GitHub Pages** straight from this repository. The generated `*.html` files are committed, so there is no build step. The `CNAME` file tells Pages the site's address.
 
-1. In the Cloudflare dashboard, go to **Workers & Pages → Create → Pages → Connect to Git** and pick this repository.
-2. Production branch: `main`. Framework preset: **None**. Build command: leave empty. Build output directory: `/`.
-3. After the first deploy, open the project's **Custom domains** tab and add `fridgesight.com`, then `www.fridgesight.com`. Because the domain's DNS is on Cloudflare, the records are created for you.
+1. In the repository, go to **Settings → Pages**, choose **Deploy from a branch**, pick `main` and `/ (root)`, and save. Check that **Custom domain** shows `fridgesight.com`.
+2. In Cloudflare DNS for fridgesight.com, add four `A` records for `@` pointing to `185.199.108.153`, `185.199.109.153`, `185.199.110.153` and `185.199.111.153`, plus a `CNAME` record for `www` pointing to `briandyczewski.github.io`. Set them to **DNS only** (grey cloud) so GitHub can issue the HTTPS certificate.
+3. When GitHub shows the domain as verified, tick **Enforce HTTPS**.
 
-Every push to `main` redeploys the site, and every pull request gets its own preview URL.
+Every merge to `main` redeploys the site within a minute or two.
 
 `robots.txt`, `sitemap.xml` and each page's canonical URL point at `https://fridgesight.com`. The address is set once, as `SITE` in `build.mjs`.
 
