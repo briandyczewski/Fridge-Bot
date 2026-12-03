@@ -14,9 +14,8 @@
 <meta name="theme-color" content="#0D2420">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <script>try{var t=localStorage.getItem('fb-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<link rel="preload" href="assets/fonts/bricolage-grotesque-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/fonts.css">
 <link rel="stylesheet" href="assets/css/base.css">
 <link rel="stylesheet" href="assets/css/site.css">
 </head>
@@ -334,8 +333,8 @@
         <a class="card" href="privacy.html" style="text-decoration:none">
           <span class="ico-sq mint" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="9.5" width="14" height="10" rx="2.5"/><path d="M7.5 9.5V7a3.5 3.5 0 0 1 7 0v2.5"/></svg></span>
           <h3>It only sees your groceries</h3>
-          <p>Photos happen after the door shuts, facing in. People are never in frame.</p>
-          <span class="link-arrow">Our privacy promise →</span>
+          <p>Photos happen after the door shuts, facing in, so people aren’t in the picture.</p>
+          <span class="link-arrow">Read our privacy policy →</span>
         </a>
         <a class="card" href="faq.html" style="text-decoration:none">
           <span class="ico-sq" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="M8.6 8.5a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.5v.4M11 15.5v.1"/></svg></span>
@@ -353,7 +352,7 @@
         <div>
           <span class="eyebrow">Early access</span>
           <h2 style="margin-top:14px">Be first to try FridgeSight.</h2>
-          <p>We'll email you when beta units are ready. One email when there's news, nothing else.</p>
+          <p>We'll email you about beta access and launch news. No spam, and you can unsubscribe any time.</p>
         </div>
         <form data-quick-waitlist novalidate>
           <label for="email">Email address</label>
@@ -362,6 +361,7 @@
             <button class="btn btn-primary" type="submit">Join the waitlist</button>
           </div>
           <p class="form-msg" role="status"></p>
+          <p class="form-note">See how we handle your email in our <a href="privacy.html">Privacy Policy</a>.</p>
         </form>
       </div>
     </div>
