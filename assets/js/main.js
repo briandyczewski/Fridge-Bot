@@ -64,20 +64,49 @@
 
   var EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+  /* Waitlist sign-ups are stored in Supabase. The publishable key is meant to
+     be public: the table only accepts new rows (see supabase/waitlist.sql). */
+  var SUPABASE_URL = 'https://mtzfjtdaetgjfuhgnlzk.supabase.co';
+  var SUPABASE_KEY = 'sb_publishable_RNOCmTzLwgmNsZUzRRhhOw_fL8LLMdl';
+
+  // Resolves when the address is saved (or was already on the list).
+  function joinWaitlist(row) {
+    return fetch(SUPABASE_URL + '/rest/v1/waitlist', {
+      method: 'POST',
+      headers: {
+        'apikey': SUPABASE_KEY,
+        'Content-Type': 'application/json',
+        'Prefer': 'return=minimal'
+      },
+      body: JSON.stringify(row)
+    }).then(function (res) {
+      if (res.ok || res.status === 409) return; // 409: already signed up
+      throw new Error('Sign-up failed: ' + res.status);
+    });
+  }
+  var SAVE_ERROR = "We couldn't save that just now. Check your connection and try again.";
+
   /* Inline waitlist (email only) */
   document.querySelectorAll('form[data-quick-waitlist]').forEach(function (form) {
     var input = form.querySelector('input[type="email"]');
     var msg = form.querySelector('.form-msg');
+    var button = form.querySelector('button[type="submit"]');
     form.addEventListener('submit', function (e) {
       e.preventDefault();
-      if (!EMAIL.test(input.value.trim())) {
+      var email = input.value.trim();
+      if (!EMAIL.test(email)) {
         msg.textContent = 'Enter an email address like name@example.com.';
         input.focus();
         return;
       }
-      // Placeholder until a sign-up service is connected.
-      msg.textContent = "Thanks! You're on the list. (Preview: sign-ups aren't saved yet.)";
-      form.reset();
+      button.disabled = true;
+      msg.textContent = 'Saving…';
+      joinWaitlist({ email: email, source: 'home' }).then(function () {
+        msg.textContent = "Thanks! You're on the list. We'll email you when beta units are ready.";
+        form.reset();
+      }, function () {
+        msg.textContent = SAVE_ERROR;
+      }).then(function () { button.disabled = false; });
     });
   });
 
@@ -85,6 +114,7 @@
   var full = document.getElementById('waitlist-full');
   if (full) {
     var status = document.getElementById('waitlist-status');
+    var submit = full.querySelector('button[type="submit"]');
     full.addEventListener('submit', function (e) {
       e.preventDefault();
       var email = full.querySelector('#wl-email');
@@ -97,13 +127,29 @@
         email.focus();
         return;
       }
-      // Placeholder until a sign-up service is connected.
       var name = full.querySelector('#wl-name').value.trim();
-      var done = document.getElementById('waitlist-done');
-      done.querySelector('[data-name]').textContent = name ? ', ' + name.split(' ')[0] : '';
-      full.hidden = true;
-      done.hidden = false;
-      done.querySelector('h2').focus();
+      var beta = full.querySelector('input[name="beta"]:checked');
+      var row = {
+        email: email.value.trim(),
+        name: name || null,
+        zip: full.querySelector('#wl-zip').value.trim() || null,
+        fridge: full.querySelector('#wl-fridge').value,
+        interests: Array.prototype.map.call(full.querySelectorAll('input[name="want"]:checked'), function (c) { return c.value; }),
+        beta: beta ? beta.value === 'yes' : null,
+        source: 'waitlist-page'
+      };
+      submit.disabled = true;
+      status.textContent = 'Saving…';
+      joinWaitlist(row).then(function () {
+        var done = document.getElementById('waitlist-done');
+        done.querySelector('[data-name]').textContent = name ? ', ' + name.split(' ')[0] : '';
+        full.hidden = true;
+        done.hidden = false;
+        done.querySelector('h2').focus();
+      }, function () {
+        status.textContent = SAVE_ERROR;
+        status.classList.add('err');
+      }).then(function () { submit.disabled = false; status.textContent = status.classList.contains('err') ? status.textContent : ''; });
     });
   }
 
