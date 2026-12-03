@@ -14,9 +14,8 @@
 <meta name="theme-color" content="#0D2420">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <script>try{var t=localStorage.getItem('fb-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<link rel="preload" href="assets/fonts/bricolage-grotesque-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/fonts.css">
 <link rel="stylesheet" href="assets/css/base.css">
 <link rel="stylesheet" href="assets/css/site.css">
 </head>
@@ -126,8 +125,8 @@
         <span class="eyebrow">Privacy</span>
         <h3>It only sees your groceries.</h3>
         <ul>
-          <li><svg width="14" height="14" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6.5l2.5 2.5L10 3.5"/></svg>The camera faces into the fridge and only takes a photo after the door has shut, using its own small light, so people are never in frame.</li>
-          <li><svg width="14" height="14" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6.5l2.5 2.5L10 3.5"/></svg>Photos are processed only to recognize food, and you can delete your history at any time.</li>
+          <li><svg width="14" height="14" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6.5l2.5 2.5L10 3.5"/></svg>The camera faces into the fridge and only takes a photo after the door has shut, using its own small light, so it’s designed never to have people in frame.</li>
+          <li><svg width="14" height="14" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6.5l2.5 2.5L10 3.5"/></svg>Photos are used only to run FridgeSight, such as recognizing food and keeping your list up to date, and you’ll be able to delete your history at any time.</li>
           <li><svg width="14" height="14" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6.5l2.5 2.5L10 3.5"/></svg>Your fridge contents are never sold to advertisers.</li>
         </ul>
         <a class="link-arrow" href="privacy.html" style="color:var(--mint)">Read the privacy promise →</a>

@@ -65,5 +65,5 @@ Every merge to `main` redeploys the site within a minute or two.
 
 - **Waitlist sign-ups are saved in Supabase** (project `fridgesight`, table `waitlist`). See them in the Supabase dashboard under Table Editor. The table is defined in `supabase/waitlist.sql`, and the site's key can only add rows, never read them.
 - **Specs are design targets** and will change after prototype testing.
-- **Privacy page** is a plain-language promise, not a legal policy. Publish a full policy before shipping devices.
+- **Privacy Policy** (`src/pages/privacy.html`) describes exactly what the site collects and which services see it. Update it whenever you add a service that handles personal information (for example an email tool or analytics), and before the camera and app launch. Requests go to privacy@fridgesight.com, which must forward to a monitored inbox.
 - Stats are cited on the page (EPA, 2025; Bosch survey of 2,000 adults). Re-check sources before publishing widely.
