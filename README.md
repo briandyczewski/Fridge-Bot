@@ -63,7 +63,7 @@ Every merge to `main` redeploys the site within a minute or two.
 
 ## Before launch
 
-- **Waitlist forms are placeholders.** They validate input and show a success state but don't save anything. Connect a sign-up service (for example Formspree, Mailchimp, ConvertKit, or a Supabase table) in `assets/js/main.js`.
+- **Waitlist sign-ups are saved in Supabase** (project `fridgesight`, table `waitlist`). See them in the Supabase dashboard under Table Editor. The table is defined in `supabase/waitlist.sql`, and the site's key can only add rows, never read them.
 - **Specs are design targets** and will change after prototype testing.
 - **Privacy page** is a plain-language promise, not a legal policy. Publish a full policy before shipping devices.
 - Stats are cited on the page (EPA, 2025; Bosch survey of 2,000 adults). Re-check sources before publishing widely.
